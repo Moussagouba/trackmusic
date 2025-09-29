@@ -1,0 +1,21 @@
+Objectif : publier un store simple où les artistes publient leurs œuvres et les utilisateurs paient et téléchargent/écoutent.
+
+Fonctionnalités essentielles :
+
+Inscription / connexion utilisateurs (email + mobile), profils artistes vs utilisateurs.
+
+Catalogue des œuvres (musique / vidéos / ebooks) : pages produit avec métadonnées, prix, aperçu (stream court).
+
+Paiement mobile money intégré (possibilité d’ajouter plus tard cartes/Stripe).
+
+Téléchargement sécurisé + streaming (fichiers stockés sur CDN / bucket privé).
+
+Backoffice artistes : uploader contenu, fixer prix, voir ventes / revenus.
+
+Backoffice admin : valider artistes, gérer œuvres, résoudre paiements.
+
+Système d’achats et facturation (tickets de transaction, historique).
+
+Support / FAQ simple et mentions légales / politique de remboursement.
+
+Analytics basiques : ventes par œuvre, top ventes.
