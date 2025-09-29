@@ -244,13 +244,13 @@
                 </div>
 
                 <!-- Œuvres similaires -->
-                @if($relatedWorks->count() > 0)
+                @if($similarWorks->count() > 0)
                     <div class="bg-white rounded-lg shadow">
                         <div class="px-6 py-4 border-b border-gray-200">
                             <h3 class="text-lg font-semibold text-gray-900">Œuvres similaires</h3>
                         </div>
                         <div class="divide-y divide-gray-200">
-                            @foreach($relatedWorks as $relatedWork)
+                            @foreach($similarWorks as $relatedWork)
                                 <div class="p-4">
                                     <a href="{{ route('works.show', $relatedWork->slug) }}" class="block">
                                         <div class="flex items-center space-x-3">

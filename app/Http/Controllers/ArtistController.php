@@ -29,7 +29,13 @@ class ArtistController extends Controller
             ->orderBy('created_at', 'desc')
             ->paginate(20);
 
-        return view('artists.index', compact('artists'));
+        // Statistiques globales
+        $totalWorks = Work::published()->count();
+        $totalRevenue = Work::published()->get()->sum(function ($work) {
+            return $work->purchases_count * $work->price;
+        });
+
+        return view('artists.index', compact('artists', 'totalWorks', 'totalRevenue'));
     }
 
     /**
