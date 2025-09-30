@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Laravel specific
+storage/app/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/logs/*
+bootstrap/cache/*
+
+# Development files
+.env.local
+.env.*.local
+.phpunit.result.cache
+.vscode/
+.idea/
+
+# Documentation
+*.md
+!README.md
+
+# Tests
+tests/
+phpunit.xml
+
+# Git
+.git/
+.gitignore
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Keep only necessary files
+!/app/
+!/bootstrap/
+!/config/
+!/database/migrations/
+!/database/seeders/
+!/public/
+!/resources/
+!/routes/
+!/artisan
+!/composer.json
+!/package.json
+!/vercel.json
+!/api/

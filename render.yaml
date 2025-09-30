@@ -1,0 +1,73 @@
+services:
+  # Application web principale
+  - type: web
+    name: trackmusic-app
+    runtime: docker
+    plan: starter
+    buildCommand: "echo 'Build completed - using Dockerfile'"
+    startCommand: "php artisan serve --host=0.0.0.0 --port=10000"
+    healthCheckPath: /health
+    envVars:
+      - key: APP_NAME
+        value: TrackMusic
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: trackmusic-db
+          property: connectionString
+      - key: CACHE_STORE
+        value: database
+      - key: SESSION_DRIVER
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: FILESYSTEM_DISK
+        value: local
+      - key: PAYMENT_CURRENCY
+        value: XOF
+      - key: PLATFORM_COMMISSION
+        value: 15
+      - key: WAVE_ENABLED
+        value: true
+      - key: WAVE_ENV
+        value: production
+
+  # Base de données PostgreSQL
+  - type: pserv
+    name: trackmusic-db
+    runtime: postgres
+    plan: starter
+    databaseName: trackmusic
+    databaseUser: trackmusic
+    ipAllowList: []  # Only accessible by other services in this project
+
+  # Worker pour les queues (optionnel)
+  - type: worker
+    name: trackmusic-worker
+    runtime: docker
+    plan: starter
+    buildCommand: "echo 'Worker build completed'"
+    startCommand: "php artisan queue:work --sleep=3 --tries=3 --max-jobs=1000"
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: trackmusic-db
+          property: connectionString
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+
+# Configuration des environnements
+environments:
+  - name: production
+    gitBranch: main
+  - name: staging
+    gitBranch: develop
